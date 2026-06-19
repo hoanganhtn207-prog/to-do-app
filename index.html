@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý công việc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+  <h1><i class="ti ti-clipboard-list"></i> Quản lý công việc</h1>
+  <p class="login-sub" id="loginSub">Đăng nhập để tiếp tục</p>
+
+  <input type="text" id="userInput" placeholder="Tên đăng nhập">
+  <input type="password" id="passInput" placeholder="Mật khẩu">
+
+  <button onclick="handleAuth()" id="authBtn">Đăng nhập</button>
+
+  <p class="switch-text" id="switchText">
+    Chưa có tài khoản? <span onclick="toggleMode()">Đăng ký ngay</span>
+  </p>
+</div>
+
+
+<div class="container" id="mainApp" style="display: none;">
+
+
+  <div class="header-row">
+    <h1><i class="ti ti-clipboard-list"></i> Quản lý công việc</h1>
+    <button onclick="logout()" class="btn-logout">Đăng xuất</button>
+  </div>
+
+  <div class="layout">
+
+    <div class="left">
+      <input type="text" id="taskInput" placeholder="Nhập công việc...">
+      <button onclick="addTask()">Thêm</button>
+
+      <div class="section-title">Lọc theo</div>
+      <div class="filter-area">
+        <button onclick="filterTask('all')">Tất cả</button>
+        <button onclick="filterTask('pending')">Chưa xong</button>
+        <button onclick="filterTask('done')">Xong</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="stats">
+        <div class="stat">
+          <b id="statTotal">0</b>
+          <span>Tổng cộng</span>
+        </div>
+        <div class="stat">
+          <b id="statDone">0</b>
+          <span>Hoàn thành</span>
+        </div>
+        <div class="stat">
+          <b id="statLeft">0</b>
+          <span>Còn lại</span>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <ul id="taskList"></ul>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
